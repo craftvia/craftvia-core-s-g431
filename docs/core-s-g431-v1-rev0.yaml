@@ -1,0 +1,181 @@
+# External specification for the frozen G431 Rev0 standard configuration.
+# pin_usage_examples records design references for alternate pin assignments.
+schema_version: 1
+
+kind: core_definition
+
+status: draft
+
+core:
+  id: core-s-g431
+  version: v1
+  pcb_revision: Rev0
+  part_number: STM32G431CBT6
+  package: LQFP48
+  configuration: V0-C0
+  release_configuration_ref: P10-V0-C0
+
+hardware_status:
+  design: frozen
+  verification: unverified
+
+profile_catalog_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-development-profiles-v1.yaml"
+
+interface_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-interface-v1.md"
+
+verification_plan_ref: "./verification-plan-v1-rev0.md"
+
+requirements:
+  platform_interface: core-s-v1
+  board_outline_mm: {width: 25.4, height: 25.4}
+  nominal_supply_v: 3.3
+  recovery_path: north_swd
+
+contacts:
+  K-NW: {state: assigned, role: gnd, device_pin: VSS/VSSA}
+  K-NE: {state: assigned, role: gnd, device_pin: VSS/VSSA}
+  K-SW: {state: assigned, role: power_input}
+  N1: {state: assigned, role: reset, direction: input, device_pin: PG10-NRST, package_pin: 7, active_level: low}
+  N2: {state: assigned, role: swdio, direction: bidirectional, device_pin: PA13, package_pin: 37}
+  N3: {state: assigned, role: swclk, direction: input, device_pin: PA14, package_pin: 38}
+  N4: {state: assigned, role: boot_request, direction: input, device_pin: PB8-BOOT0, package_pin: 45, active_level: high, function_candidates: [FDCAN1_RX], details_ref: "./specification-v1-rev0.md#default-configuration"}
+  N5: {state: assigned, role: gpio, device_pin: PA15-JTDI, package_pin: 39}
+  N6: {state: assigned, role: gpio, device_pin: PB3, package_pin: 40, function_candidates: [SWO]}
+  N7: {state: assigned, role: usb_dm, device_pin: PA11, package_pin: 33, function_candidates: [FDCAN1_RX]}
+  N8: {state: assigned, role: usb_dp, device_pin: PA12, package_pin: 34, function_candidates: [FDCAN1_TX]}
+  E1: {state: assigned, role: gpio, device_pin: PA0, package_pin: 8}
+  E2: {state: assigned, role: gpio, device_pin: PA1, package_pin: 9}
+  E3: {state: assigned, role: gpio, device_pin: PA2, package_pin: 10}
+  E4: {state: assigned, role: gpio, device_pin: PA3, package_pin: 11}
+  E5: {state: assigned, role: gpio, device_pin: PA4, package_pin: 12}
+  E6: {state: assigned, role: gpio, device_pin: PA5, package_pin: 13}
+  E7: {state: assigned, role: gpio, device_pin: PA6, package_pin: 14}
+  E8: {state: assigned, role: gpio, device_pin: PA7, package_pin: 15}
+  S1: {state: assigned, role: gpio, device_pin: PA8, package_pin: 30}
+  S2: {state: assigned, role: gpio, device_pin: PB0, package_pin: 16}
+  S3: {state: assigned, role: gpio, device_pin: PB1, package_pin: 17}
+  S4: {state: assigned, role: gpio, device_pin: PB9, package_pin: 46, function_candidates: [FDCAN1_TX]}
+  S5: {state: assigned, role: gpio, device_pin: PB12, package_pin: 26}
+  S6: {state: assigned, role: gpio, device_pin: PB13, package_pin: 27}
+  S7: {state: assigned, role: gpio, device_pin: PB14, package_pin: 28}
+  S8: {state: assigned, role: gpio, device_pin: PB15, package_pin: 29}
+  W1: {state: assigned, role: gpio, device_pin: PA9, package_pin: 31}
+  W2: {state: assigned, role: gpio, device_pin: PA10, package_pin: 32}
+  W3: {state: assigned, role: gpio, device_pin: PB10, package_pin: 22}
+  W4: {state: assigned, role: gpio, device_pin: PB11, package_pin: 25}
+  W5: {state: assigned, role: gpio, device_pin: PB4, package_pin: 41}
+  W6: {state: assigned, role: gpio, device_pin: PB5, package_pin: 42}
+  W7: {state: assigned, role: gpio, device_pin: PB6, package_pin: 43}
+  W8: {state: assigned, role: gpio, device_pin: PB7, package_pin: 44}
+  aux.gpio.1: {state: assigned, role: gpio, device_pin: PB2, package_pin: 18}
+
+auxiliary_ports:
+  gpio:
+    name: Auxiliary GPIO Port
+    access: test_pad
+
+unexposed_pins:
+  "2": {device_pin: PC13, state: pending, purpose: backup_domain_tamper}
+  "3": {device_pin: PC14-OSC32_IN, state: internal, circuit_ref: lse_crystal}
+  "4": {device_pin: PC15-OSC32_OUT, state: internal, circuit_ref: lse_crystal}
+  "5": {device_pin: PF0-OSC_IN, state: internal, circuit_ref: hse_crystal}
+  "6": {device_pin: PF1-OSC_OUT, state: internal, circuit_ref: hse_crystal}
+
+boot_storage:
+  location: on_chip
+  capacity_bytes: 131072
+
+circuits:
+  hse_crystal:
+    kind: crystal
+    frequency_hz: 8000000
+    characteristics_candidates: {load_capacitance_pf: 12, esr_max_ohm: 300}
+    mcu_connections:
+      oscillator_in: {device_pin: PF0-OSC_IN, package_pin: 5}
+      oscillator_out: {device_pin: PF1-OSC_OUT, package_pin: 6}
+    assembly:
+      default: {requirement: optional, default_population: dnp}
+      C1: {requirement: required, default_population: fit}
+      C3: {requirement: required, default_population: fit}
+  lse_crystal:
+    kind: crystal
+    frequency_hz: 32768
+    characteristics_candidates: {load_capacitance_pf: 7, esr_max_ohm: 50}
+    mcu_connections:
+      oscillator_in: {device_pin: PC14-OSC32_IN, package_pin: 3}
+      oscillator_out: {device_pin: PC15-OSC32_OUT, package_pin: 4}
+    assembly:
+      default: {requirement: optional, default_population: dnp}
+      C2: {requirement: required, default_population: fit}
+      C3: {requirement: required, default_population: fit}
+
+configuration_options:
+  vbat:
+    V0: {backup_supply: core_supply}
+    V1:
+      backup_supply: external_battery
+      status: candidate
+      pending: [auxiliary_contact_pinout]
+  clock:
+    C0: {source: internal_hsi}
+    C1: {circuit_refs: [hse_crystal]}
+    C2: {circuit_refs: [lse_crystal]}
+    C3: {circuit_refs: [hse_crystal, lse_crystal]}
+
+# Design references. These entries describe possible uses and their prerequisites.
+pin_usage_examples:
+  fdcan_on_n7_n8:
+    title: Use FDCAN1 on N7 and N8
+    design_ref: P20
+    verification: unverified
+    contact_functions:
+      N7: FDCAN1_RX
+      N8: FDCAN1_TX
+    requirements:
+      - Keep USB disconnected from N7 and N8 while they carry FDCAN signals.
+      - Use an external CAN transceiver for connection to a CAN bus.
+    unavailable_north_profiles: [CVDBG-USB]
+
+  usb_and_fdcan_on_n4_s4:
+    title: Use USB on N7 and N8 with FDCAN1 on N4 and S4
+    design_ref: P30
+    verification: unverified
+    requires_hardware_change: true
+    contact_functions:
+      N4: FDCAN1_RX
+      S4: FDCAN1_TX
+      N7: USB_DM
+      N8: USB_DP
+    requirements:
+      - Adapt the N4 signal path for FDCAN reception.
+      - Set the boot option bytes to disable physical BOOT0 and boot from main flash.
+      - Keep BOOT request drive disabled on N4 in this configuration.
+      - Use an external CAN transceiver for connection to a CAN bus.
+    unavailable_north_profiles: [CVDBG-SWD, CVDBG-SWD-TRACE]
+    recovery_path: north_swd_n1_n3
+
+development:
+  ports:
+    north:
+      profiles:
+        CVDBG-SWD:
+          operations:
+            program:
+              verification: unverified
+              toolchains:
+                - {status: candidate, probe: ST-LINK, tool: STM32CubeProgrammer, connection: north, verification: unverified}
+                - {status: candidate, probe: CMSIS-DAP, tool: OpenOCD, connection: north, verification: unverified}
+            recovery: {verification: unverified}
+        CVDBG-USB:
+          operations:
+            application_usb: {verification: unverified}
+    service:
+      legacy_signal_set: [vtref, gnd, swdio, swclk, reset]
+      candidate: {profile: CVSERVICE-SWD-6, pin_6: nc, status: candidate}
+  candidate_profiles:
+    CVDBG-SWD-TRACE: {port: north, pending: [trace_configuration_and_test]}
+    CVDBG-JTAG: {port: north, pending: [pb4_njtrst, pin_configuration, errata_review]}
+
+firmware:
+  build_environments:
+    reference: {status: candidate, sdk: STM32CubeG4, ide: "IAR Embedded Workbench", pending: [published_build_configuration]}

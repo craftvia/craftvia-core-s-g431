@@ -37,7 +37,7 @@ CraftVia Core-S G431 is a Core-S v1 implementation based on the STM32G431CBT6. I
 - Default clock profile: HSI16 + PLL and HSI48 + CRS; HSE/LSE options are DNP
 - CAD source: EasyEDA
 
-The common mechanical and electrical requirements are maintained in the [CraftVia common documentation](https://github.com/craftvia/craftvia-docs). Product-specific behavior and acceptance testing are described in the Rev0 [specification](docs/specification-v1-rev0.md) and [verification plan](docs/verification-plan-v1-rev0.md).
+The common mechanical and electrical requirements are maintained in the [CraftVia common documentation](https://github.com/craftvia/craftvia-docs). The [Core definition YAML](docs/core-s-g431-v1-rev0.yaml) records the Rev0 external specification. See the [released specification](docs/specification-v1-rev0.md) and [verification plan](docs/verification-plan-v1-rev0.md) for release details and acceptance tests.
 
 ## Repository layout
 
