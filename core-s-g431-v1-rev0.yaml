@@ -23,7 +23,7 @@ profile_catalog_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c
 
 interface_ref: "https://raw.githubusercontent.com/craftvia/craftvia-docs/c3eb5de34f23bde8239330162cf61108a8a2372b/standards/core-s-interface-v1.md"
 
-verification_plan_ref: "./verification-plan-v1-rev0.md"
+verification_plan_ref: "./docs/verification-plan-v1-rev0.md"
 
 requirements:
   platform_interface: core-s-v1
@@ -38,7 +38,7 @@ contacts:
   N1: {state: assigned, role: reset, direction: input, device_pin: PG10-NRST, package_pin: 7, active_level: low}
   N2: {state: assigned, role: swdio, direction: bidirectional, device_pin: PA13, package_pin: 37}
   N3: {state: assigned, role: swclk, direction: input, device_pin: PA14, package_pin: 38}
-  N4: {state: assigned, role: boot_request, direction: input, device_pin: PB8-BOOT0, package_pin: 45, active_level: high, function_candidates: [FDCAN1_RX], details_ref: "./specification-v1-rev0.md#default-configuration"}
+  N4: {state: assigned, role: boot_request, direction: input, device_pin: PB8-BOOT0, package_pin: 45, active_level: high, function_candidates: [FDCAN1_RX], details_ref: "./docs/specification-v1-rev0.md#default-configuration"}
   N5: {state: assigned, role: gpio, device_pin: PA15-JTDI, package_pin: 39}
   N6: {state: assigned, role: gpio, device_pin: PB3, package_pin: 40, function_candidates: [SWO]}
   N7: {state: assigned, role: usb_dm, device_pin: PA11, package_pin: 33, function_candidates: [FDCAN1_RX]}
