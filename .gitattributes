@@ -7,3 +7,4 @@
 *.eprj2 -text -diff
 *.epro -text -diff
 *.png -text -diff
+*.webp -text -diff

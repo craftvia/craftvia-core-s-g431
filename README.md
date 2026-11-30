@@ -7,9 +7,9 @@
 
 [日本語](README.ja.md) · [CraftVia](https://craftvia.org) · [Rev0 release notes](RELEASE_NOTES.md)
 
-![CraftVia Core-S G431 v1 Rev0 CAD rendering](docs/images/3D_PCB1_2026-10-26.png)
+![CraftVia Core-S G431 v1 Rev0 CAD rendering](docs/images/3D_PCB1_2026-10-26.webp)
 
-*Rev0 CAD rendering — [front](docs/images/2D_PCB1_front_2026-10-26.png) · [back](docs/images/2D_PCB1_back_2026-10-26.png). Images are illustrative; the frozen EasyEDA source and Gerber package are authoritative.*
+*Rev0 CAD rendering — [front](docs/images/2D_PCB1_front_2026-10-26.webp) · [back](docs/images/2D_PCB1_back_2026-10-26.webp). Images are illustrative; the frozen EasyEDA source and Gerber package are authoritative.*
 
 CraftVia Core-S G431 is a Core-S v1 implementation based on the STM32G431CBT6. It provides a 170 MHz Cortex-M4F MCU, SWD, native USB, flexible analog/timer interfaces, and optional FDCAN profiles in the 25.4 mm square Core-S form factor.
 

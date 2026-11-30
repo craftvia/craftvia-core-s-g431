@@ -14,7 +14,7 @@
   },
   "repository": "https://github.com/craftvia/craftvia-core-s-g431",
   "sourceRef": "main",
-  "image": "docs/images/3D_PCB1_2026-10-26.png",
+  "image": "docs/images/3D_PCB1_2026-10-26.webp",
   "documents": {
     "specification": { "en": "docs/specification-v1-rev0.md", "ja": "docs/specification-v1-rev0.ja.md" },
     "verificationPlan": { "en": "docs/verification-plan-v1-rev0.md", "ja": "docs/verification-plan-v1-rev0.ja.md" },

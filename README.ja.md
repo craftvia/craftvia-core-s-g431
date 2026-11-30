@@ -7,9 +7,9 @@
 
 [English](README.md) · [CraftVia](https://craftvia.org/ja/) · [Rev0リリースノート（英語正本）](RELEASE_NOTES.md)
 
-![CraftVia Core-S G431 v1 Rev0 CADレンダリング](docs/images/3D_PCB1_2026-10-26.png)
+![CraftVia Core-S G431 v1 Rev0 CADレンダリング](docs/images/3D_PCB1_2026-10-26.webp)
 
-*Rev0 CADレンダリング — [表面](docs/images/2D_PCB1_front_2026-10-26.png) · [裏面](docs/images/2D_PCB1_back_2026-10-26.png)。画像は説明用であり、凍結済みEasyEDAソースとGerberを正とします。*
+*Rev0 CADレンダリング — [表面](docs/images/2D_PCB1_front_2026-10-26.webp) · [裏面](docs/images/2D_PCB1_back_2026-10-26.webp)。画像は説明用であり、凍結済みEasyEDAソースとGerberを正とします。*
 
 CraftVia Core-S G431は、STM32G431CBT6を搭載するCore-S v1実装です。25.4 mm角のCore-S外形に、170 MHz Cortex-M4F、SWD、Native USB、Analog/Timer機能、Profileに応じたFDCANをまとめています。
 
